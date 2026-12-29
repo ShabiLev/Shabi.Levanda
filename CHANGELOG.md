@@ -71,3 +71,9 @@ All notable changes to the Shabi Levanda engineering portfolio are documented he
 
 - Source release approved for merge after exact-head CI passes.
 - Cross-repository production deployment is not included.
+
+## Publications hub (unreleased)
+
+- Add English and Hebrew public links pages in the existing projects tree, with published LinkedIn posts, YouTube demos, public platform resources and professional profiles.
+- Add prominent links from both existing homepages, preserving the portfolio, CV and existing project pages.
+- Cover the exact public-link allowlist, bilingual navigation, responsive reflow and accessibility in the release test suite. The release workflow will continue to deploy only the verified canonical source.
