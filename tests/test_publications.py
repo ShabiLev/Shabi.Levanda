@@ -13,6 +13,8 @@ EXPECTED = {
     "https://www.youtube.com/watch?v=rf7qpKNVTPQ",
     "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534548562391756800",
     "https://www.linkedin.com/feed/update/urn:li:ugcPost:7536314572907888640",
+    "https://www.linkedin.com/feed/update/urn:li:share:7543965024634109953/",
+    "https://github.com/DeepNeuron/open-recursion/pull/475",
     "https://www.linkedin.com/in/shabi-levanda/",
     "https://youtube.com/@shabi23179",
     "https://github.com/ShabiLev",
@@ -77,3 +79,21 @@ def test_hub_navigation_and_responsive_layout(browser, portfolio_base_url, path,
     page.locator(".hub-header .hub-home-link").click()
     assert page.url == f"{portfolio_base_url}{path}index.html"
     page.close()
+
+
+@pytest.mark.static
+@pytest.mark.parametrize("path", ["index.html", "he/index.html"])
+def test_preview_cta_and_separate_reference(path):
+    content = (ROOT / path).read_text(encoding="utf-8")
+    assert 'class="button button-primary" href="https://shabilev.github.io/shabi-agent-platform/"' in content
+    assert 'href="projects/links/"' in content
+    assert 'https://github.com/ShabiLev/agentic-engineering-platform' in content
+
+
+@pytest.mark.static
+@pytest.mark.parametrize("path", ["projects/links/index.html", "he/projects/links/index.html"])
+def test_external_research_is_distinct_from_adoption(path):
+    content = (ROOT / path).read_text(encoding="utf-8")
+    assert 'id="hub-community"' in content
+    assert 'PR #475' in content or 'PR חיצוני #475' in content
+    assert ('Synthetic research only' in content and 'not a Hermes integration or platform adoption' in content) or ('מחקר סינתטי בלבד' in content and 'לא שילוב ב־Hermes ולא אימוץ הפלטפורמה' in content)
