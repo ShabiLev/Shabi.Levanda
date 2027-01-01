@@ -77,3 +77,9 @@ All notable changes to the Shabi Levanda engineering portfolio are documented he
 - Add English and Hebrew public links pages in the existing projects tree, with published LinkedIn posts, YouTube demos, public platform resources and professional profiles.
 - Add prominent links from both existing homepages, preserving the portfolio, CV and existing project pages.
 - Cover the exact public-link allowlist, bilingual navigation, responsive reflow and accessibility in the release test suite. The release workflow will continue to deploy only the verified canonical source.
+
+## Public portfolio updates (unreleased)
+
+- Add the third technical LinkedIn post (Obscura / False Green) and a separate bilingual community contribution linking merged external research PR #475, explicitly limited to synthetic research.
+- Give the current public preview a direct call to action and distinguish it from the reference architecture, while preserving the existing portfolio and evidence limits.
+- Extend the bilingual link allowlist and static regression checks; keep production deployment gated.
